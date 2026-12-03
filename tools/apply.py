@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Apply the reviewed, version-pinned catalog to a clean upstream checkout.
 
-Only Swift string expressions at recorded AST byte ranges are changed. Every file
-is verified before writing anything; identifiers, raw values and user data stay out.
+Translations use recorded Swift AST byte ranges. Integration and optional UI features
+use separately reviewed exact patches. All upstream targets are verified before writing.
 """
 import argparse
 import hashlib
@@ -90,15 +90,19 @@ def main():
     parser.add_argument('--check', action='store_true', help='Validate without writing')
     args = parser.parse_args()
     pending = prepare(args.source.resolve())
+    upstream_files = json.loads((ROOT / 'upstream.json').read_text())['files']
     # Integration modifications are small, separately reviewed exact patches.
-    integration = json.loads((ROOT / 'translations/integration.json').read_text())
-    for path, edits in integration.items():
-        data = pending.get(path, (args.source / path).read_bytes()).decode()
-        for edit in edits:
-            if data.count(edit['before']) != 1:
-                raise ValueError(f'Integration anchor must occur exactly once: {path}: {edit["before"][:60]}')
-            data = data.replace(edit['before'], edit['after'], 1)
-        pending[path] = data.encode()
+    patch_files = [ROOT / 'translations/integration.json', *sorted((ROOT / 'features').glob('*.json'))]
+    for patch_file in patch_files:
+        for path, edits in json.loads(patch_file.read_text()).items():
+            if path not in upstream_files:
+                raise ValueError(f'Patch target lacks an upstream digest: {path}')
+            data = pending.get(path, (args.source / path).read_bytes()).decode()
+            for edit in edits:
+                if data.count(edit['before']) != 1:
+                    raise ValueError(f'Patch anchor must occur exactly once: {path}: {edit["before"][:60]}')
+                data = data.replace(edit['before'], edit['after'], 1)
+            pending[path] = data.encode()
     pending['scripts/cra-zh-source-map.json'] = json.dumps({
         path: sorted(set(map(tuple, pairs)), key=lambda pair: -len(pair[0]))
         for path, pairs in SOURCE_MAP.items()

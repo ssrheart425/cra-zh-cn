@@ -21,6 +21,6 @@ bash tools/package-dmg.sh '/path/to/Cra 中文版.app' dist .work/Chromium-Credi
 
 验证 DMG 完整性，挂载后再次检查应用签名、版本和架构，并逐文件核对应用与构建产物一致。需要完成安装/启动检查；若与本机已经完成启动验证的安装版本逐文件一致，可以复用该项验证，但不能据此声称已在其他 Mac 或隔离下载环境中通过 Gatekeeper。不要将 `codesign --verify` 成功描述成 Apple 公证成功。
 
-当前环境没有 Developer ID 签名证书。0.1.62-zh.1 因此以未公证的社区预览版发布，Release 页面明确标识此状态，不声称能在所有 Mac 上免提示启动。以后使用自己的证书、公证凭据和所需权限构建时，应按上游的签名顺序处理嵌套组件，并单独验证 Gatekeeper。
+当前环境没有 Developer ID 签名证书。0.1.62-zh.2 因此以未公证的社区预览版发布，Release 页面明确标识此状态，不声称能在所有 Mac 上免提示启动。以后使用自己的证书、公证凭据和所需权限构建时，应按上游的签名顺序处理嵌套组件，并单独验证 Gatekeeper。
 
 Release 必须关联相应源码提交，附上 DMG、SHA256SUMS.txt 和测试/功能限制。上传后核对 GitHub 返回的附件摘要和本地 SHA-256；不发布用户浏览器资料目录。

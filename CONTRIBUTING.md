@@ -1,6 +1,6 @@
 # 贡献说明
 
-这个仓库维护中文本地化层，不跟踪或修改用户的浏览器数据。请围绕已有版本修正翻译，版本升级应作为独立变更审查。
+这个仓库维护中文本地化层及可选的顶部布局。请围绕已有版本修正翻译，版本升级应作为独立变更审查。开发和界面测试使用独立资料目录，不读取或重置用户的日常浏览器资料。
 
 ## 修正译文
 
@@ -32,3 +32,21 @@ xcrun swiftc -I "$swift_host" -L "$swift_host" -Xlinker -rpath -Xlinker "$swift_
 `translations/integration.json` 是少量精确匹配的源码修改：语言选择、设置搜索、数据目录隔离、应用标识信息，以及独立测试对语言模块的引用。每个替换目标必须恰好出现一次。
 
 上游部分测试逐文件调用 `swiftc`，所以这些编译命令必须包含实际的 `CraL10n.swift`；不要用测试桩替代生产语言逻辑。英文回归通过 `CRA_INTERFACE_LANGUAGE=en` 运行，中文行为测试单独运行。
+
+## 顶部布局
+
+`features/top-layout.json` 在本地化集成补丁之后应用，目标文件同样需要在 `upstream.json` 中登记原版 SHA-256。新增 Swift 文件放在 `overlay/` 中；不得直接修改工作目录后遗漏仓库中的补丁或覆盖文件。
+
+`BrowserLayout` 持久化为 `AppSettings.browserLayout`，缺省和未知值均回退到侧栏。窗口分别保存侧栏、顶部布局的侧栏显示状态，并记录已打开的固定标签 ID。标签页、收藏、空间和个人资料继续使用上游数据模型；关闭固定标签只从打开列表移除，不删除书签。新增布局偏好不进入上游使用统计。
+
+`CraTopChromeView` 复用原生地址栏，在两侧添加标签栏和书签栏；`ShellView` 为它预留高度，网页全屏时不预留。原生窗口标题栏的安全区域由顶部容器自行处理，避免裁切标签。
+
+修改后应检查旧配置兼容、切换与重启、关闭/重新打开书签、多个空间、分屏和全屏。基础验证命令（在应用补丁后的上游目录运行）：
+
+```bash
+CRA_INTERFACE_LANGUAGE=en bash scripts/test.sh
+CRA_INTERFACE_LANGUAGE=zh-Hans swift test --package-path Packages/CraCore \
+  --filter 'BrowserLayoutTests|CraChineseLocalizationTests'
+```
+
+已知的上游图标渲染失败和实测范围记录在 [验证记录](docs/VALIDATION.md)，不得把存在失败的回归描述成全部通过。

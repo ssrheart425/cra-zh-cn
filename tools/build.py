@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.62-zh.1'
+VERSION = '0.1.62-zh.2'
 BUNDLE_ID = 'io.github.ssrheart425.cra.zh'
 
 

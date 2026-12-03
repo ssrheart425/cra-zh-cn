@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ssrheart425/cra-zh-cn/releases/download/v0.1.62-zh.1/Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg"><b>下载 macOS 版</b></a> ·
+  <a href="https://github.com/ssrheart425/cra-zh-cn/releases/download/v0.1.62-zh.2/Cra-Chinese-0.1.62-zh.2-macos-arm64.dmg"><b>下载 macOS 版</b></a> ·
   <a href="https://github.com/ssrheart425/cra-zh-cn/releases">版本说明</a> ·
   <a href="#安装">安装指南</a> ·
   <a href="https://github.com/ssrheart425/cra-zh-cn/issues">反馈问题</a> ·
@@ -26,16 +26,16 @@
 
 [Cra](https://github.com/VictorKildahl/cra) 是使用侧栏管理标签页的原生 macOS 浏览器，提供空间、固定标签页、收藏、分屏等功能。本项目基于 **Cra v0.1.62**，为它的原生界面加入简体中文，并提供可直接安装的完整应用。
 
-**当前发布：0.1.62-zh.1 · Apple 芯片 · 社区预览版。** 这是独立的社区本地化项目，与上游没有隶属关系。安装包尚未经过 Apple 公证。
+**当前发布：0.1.62-zh.2 · Apple 芯片 · 社区预览版。** 这是独立的社区本地化项目，与上游没有隶属关系。安装包尚未经过 Apple 公证。
 
 ## 安装
 
 <p align="center">
-  <a href="https://github.com/ssrheart425/cra-zh-cn/releases/download/v0.1.62-zh.1/Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg"><b>↓ 下载 Cra 中文版 · Apple 芯片 Mac</b></a><br>
+  <a href="https://github.com/ssrheart425/cra-zh-cn/releases/download/v0.1.62-zh.2/Cra-Chinese-0.1.62-zh.2-macos-arm64.dmg"><b>↓ 下载 Cra 中文版 · Apple 芯片 Mac</b></a><br>
   完整 DMG 安装包，约 194 MB。无需 Python、Xcode 或预装原版 Cra。
 </p>
 
-1. 下载并打开 **`Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg`**。
+1. 下载并打开 **`Cra-Chinese-0.1.62-zh.2-macos-arm64.dmg`**。
 2. 将 **Cra 中文版.app** 拖入 **Applications（应用程序）**。
 3. 从「应用程序」启动 **Cra 中文版**。更新已有中文版前，请先退出它。
 
@@ -45,7 +45,7 @@
 >
 > 当前安装包使用临时签名，未经 Apple 公证，可能被 macOS 拦截。确认下载来源和校验值后，请由你决定是否按照 [Apple 官方说明](https://support.apple.com/zh-cn/102445)，在「系统设置 → 隐私与安全性」中允许打开。
 >
-> 同一 [Release](https://github.com/ssrheart425/cra-zh-cn/releases/tag/v0.1.62-zh.1) 附有 `SHA256SUMS.txt`，可用于核对下载完整性；校验值不等同于 Apple 公证。
+> 同一 [Release](https://github.com/ssrheart425/cra-zh-cn/releases/tag/v0.1.62-zh.2) 附有 `SHA256SUMS.txt`，可用于核对下载完整性；校验值不等同于 Apple 公证。
 
 ## 中文体验
 
@@ -64,6 +64,17 @@
 在 **设置 → 通用 → 界面语言** 中切换语言。搜索设置时，可以直接输入「标签页高度」「侧栏」等中文关键词，再跳转到相应选项。
 
 以上数量按源码表达式统计，**不代表整个产品 100% 汉化**。网页内容、第三方扩展、Chromium 自带页面、在线帮助，以及部分底层错误和开发诊断信息不属于完整翻译范围。界面语言切换也不会自动更改网站语言或用户输入。详见 [翻译规范与范围](docs/TRANSLATION.md)。
+
+## 顶部标签页与书签栏
+
+从 `0.1.62-zh.2` 起，可在 **设置 → 通用 → 浏览器布局** 中选择：
+
+- **侧栏标签页**：保留 Cra 原有布局，也是默认选项。
+- **顶部标签页与书签栏**：上方依次显示横向标签栏、地址栏和书签栏，网页使用剩余空间。
+
+切换立即生效，重启后保留选择。顶部书签栏显示当前空间的收藏、固定标签页及文件夹；按 `⌘D` 固定当前标签即可加入。关闭已经打开的固定标签不会删除它的书签，点击书签可以再次打开。
+
+标签较多时可横向滚动，或用右侧下拉菜单选择。顶部标签支持关闭、复制，以及在同一文件夹或分组内排序。书签栏左侧可切换空间、修改个人资料和主题，右侧可打开资料库；`⌘S` 仍可显示或隐藏侧栏，使用原有的分组和管理操作。布局切换不会迁移浏览器资料或改变空间归属。
 
 ## 与原版共存
 
@@ -106,7 +117,7 @@
 
 本项目按完整句子处理中文语序，统一「标签页」「空间」「个人资料」等术语；权限、删除和清理提示保留原有的对象与作用范围。动态网址、域名、数量和快捷键需要原样保留。
 
-本地化修改锁定上游提交，并在应用前逐文件校验 SHA-256。只修改已审阅的字符串表达式，保留英文分支；原始枚举值、偏好键、文件格式和接口标识保持稳定。
+修改锁定上游提交，并在应用前逐文件校验 SHA-256。译文保留英文分支；顶部布局的新增代码与精确补丁单独存放在 `overlay/` 和 `features/`。布局使用新增偏好字段，旧配置默认保持侧栏，现有标签页和个人资料继续沿用原模型。
 
 Debug / Release 构建、中文专项测试、安装包完整性及本地化 CI 检查均已完成。完整英文回归中有 **1 项上游图标渲染测试失败**，在未修改的源码上也能复现，未隐藏或跳过它。具体环境、结果和未覆盖的内容见 [验证记录](docs/VALIDATION.md)。本地化 CI 徽章表示译文及补丁校验状态，不代表所有浏览器功能均已测试。
 

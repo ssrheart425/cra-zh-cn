@@ -1676,5 +1676,20 @@
   "Bookmarks File": "书签文件",
   "Interface language": "界面语言",
   "Applies after restarting Cra.": "重启 Cra 后生效。",
-  "Community builds receive updates from the project page.": "社区中文版请从项目主页获取更新。"
+  "Community builds receive updates from the project page.": "社区中文版请从项目主页获取更新。",
+  "Browser layout": "浏览器布局",
+  "Sidebar tabs": "侧栏标签页",
+  "Top tabs and bookmarks": "顶部标签页与书签栏",
+  "Switch instantly without moving your tabs. The top bookmarks bar shows the current space’s favorites and pinned tabs. ⌘S shows or hides the sidebar.": "立即切换布局，保留现有标签页。顶部书签栏显示当前空间的收藏和固定标签页；按 ⌘S 可显示或隐藏侧栏。",
+  "Sidebar tabs, top tabs and bookmarks. Switch instantly without moving your tabs.": "侧栏标签页、顶部标签页与书签栏。立即切换布局，保留现有标签页。",
+  "No open tabs": "暂无标签页",
+  "All tabs": "所有标签页",
+  "Top tab bar": "顶部标签栏",
+  "Top bookmarks bar": "顶部书签栏",
+  "Switch space": "切换空间",
+  "Pin a tab with ⌘D to show it here": "按 ⌘D 固定标签页，即可在这里显示",
+  "Move tab left": "向左移动标签页",
+  "Move tab right": "向右移动标签页",
+  "Library": "资料库",
+  "The top layout always shows the address bar. The placement below applies to the sidebar layout.": "顶部布局始终显示地址栏。下方的地址栏位置选项仅用于侧栏布局。"
 }

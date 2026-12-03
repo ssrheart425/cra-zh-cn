@@ -1,0 +1,162 @@
+{
+  "Packages/CraCore/Sources/CraCore/SidebarModel.swift": [
+    {
+      "before": "    public var sidebarSide: SidebarSide = .left",
+      "after": "    public var browserLayout: BrowserLayout = .sidebar\n    public var sidebarSide: SidebarSide = .left"
+    },
+    {
+      "before": "        sidebarSide = (try? c.decodeIfPresent(SidebarSide.self, forKey: .sidebarSide)) ?? .left",
+      "after": "        browserLayout = (try? c.decodeIfPresent(BrowserLayout.self, forKey: .browserLayout)) ?? .sidebar\n        sidebarSide = (try? c.decodeIfPresent(SidebarSide.self, forKey: .sidebarSide)) ?? .left"
+    },
+    {
+      "before": "    public var sidebarVisible = true",
+      "after": "    public var sidebarVisible = true\n    /// Top layout remembers its drawer separately, so returning to sidebar layout restores the old choice.\n    public var topSidebarVisible = false"
+    },
+    {
+      "before": "        sidebarVisible = try c.decodeIfPresent(Bool.self, forKey: .sidebarVisible) ?? true",
+      "after": "        sidebarVisible = try c.decodeIfPresent(Bool.self, forKey: .sidebarVisible) ?? true\n        topSidebarVisible = try c.decodeIfPresent(Bool.self, forKey: .topSidebarVisible) ?? false"
+    },
+    {
+      "before": "    public var topSidebarVisible = false",
+      "after": "    public var topSidebarVisible = false\n    /// Bookmarks currently represented by open tabs in the top layout.\n    public var topOpenPinnedTabs: Set<UUID> = []"
+    },
+    {
+      "before": "        topSidebarVisible = try c.decodeIfPresent(Bool.self, forKey: .topSidebarVisible) ?? false",
+      "after": "        topSidebarVisible = try c.decodeIfPresent(Bool.self, forKey: .topSidebarVisible) ?? false\n        topOpenPinnedTabs = try c.decodeIfPresent(Set<UUID>.self, forKey: .topOpenPinnedTabs) ?? []"
+    }
+  ],
+  "Sources/Cra/Services/SidebarStore.swift": [
+    {
+      "before": "        updateWindow(id) { $0.sidebarVisible = visible }\n        if prefs.sidebarVisibleInNewWindows != visible { prefs.sidebarVisibleInNewWindows = visible }",
+      "after": "        let layout = settings.browserLayout\n        updateWindow(id) { $0.setSidebarVisible(visible, layout: layout) }\n        if layout == .sidebar, prefs.sidebarVisibleInNewWindows != visible { prefs.sidebarVisibleInNewWindows = visible }"
+    },
+    {
+      "before": "            $0.selectedTabPerSpace[sid] = id\n        }\n        favoritesClosedWithCmdW.remove(id)",
+      "after": "            $0.selectedTabPerSpace[sid] = id\n            if isPinned(id) { $0.topOpenPinnedTabs.insert(id) }\n        }\n        favoritesClosedWithCmdW.remove(id)"
+    }
+  ],
+  "Sources/Cra/UI/PaneToolbarView.swift": [
+    {
+      "before": "store.window(ui.windowID).sidebarVisible",
+      "after": "store.window(ui.windowID).sidebarIsVisible(layout: store.settings.browserLayout)"
+    }
+  ],
+  "Sources/Cra/UI/Sidebar/List/SidebarView.swift": [
+    {
+      "before": "store.window(ui.windowID).sidebarVisible",
+      "after": "store.window(ui.windowID).sidebarIsVisible(layout: store.settings.browserLayout)"
+    }
+  ],
+  "Sources/Cra/UI/Windows/MainWindowController.swift": [
+    {
+      "before": "    var sidebarVisible: Bool {\n        get { store.window(windowID).sidebarVisible }\n        set { store.updateWindow(windowID) { $0.sidebarVisible = newValue } }\n    }",
+      "after": "    var usesTopLayout: Bool { store.settings.browserLayout == .top }\n    var sidebarVisible: Bool {\n        get { store.window(windowID).sidebarIsVisible(layout: store.settings.browserLayout) }\n        set {\n            let layout = store.settings.browserLayout\n            store.updateWindow(windowID) { $0.setSidebarVisible(newValue, layout: layout) }\n        }\n    }"
+    },
+    {
+      "before": "SidebarPresentation(sidebarVisible: sidebarVisible, hasSelectedTab: selectedTabID != nil,",
+      "after": "SidebarPresentation(sidebarVisible: sidebarVisible, hasSelectedTab: selectedTabID != nil || usesTopLayout,"
+    },
+    {
+      "before": "        shell.sidebarWidth = CGFloat(store.prefs.sidebarWidth)",
+      "after": "        shell.topChromeHost = CraTopChromeView(store: store, ui: sidebarUI, actions: sidebarActions, favicons: app.favicons)\n        shell.usesTopLayout = usesTopLayout\n        shell.sidebarWidth = CGFloat(store.prefs.sidebarWidth)"
+    },
+    {
+      "before": "        shell.showToolbar = store.settings.showsBar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })",
+      "after": "        shell.showToolbar = !usesTopLayout && store.settings.showsBar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })"
+    },
+    {
+      "before": "        shell.autoHideToolbar = store.settings.hidesToolbar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })",
+      "after": "        shell.autoHideToolbar = !usesTopLayout && store.settings.hidesToolbar(above: selectedTabID.flatMap { store.item($0)?.tab?.url })"
+    },
+    {
+      "before": "        window.trafficLightsHidden = !sidebarVisible",
+      "after": "        window.trafficLightsHidden = !sidebarVisible && !usesTopLayout"
+    },
+    {
+      "before": "        guard !isTornDown, !isPutAway else { return }\n        let space = focusedSpace",
+      "after": "        guard !isTornDown, !isPutAway else { return }\n        if shell.usesTopLayout != usesTopLayout {\n            floatingSidebar?.hide(animated: false)\n            shell.usesTopLayout = usesTopLayout\n            shell.sidebarVisible = sidebarVisible\n            shell.floatingSidebar = false\n            lastSidebarVisible = sidebarVisible\n            (window as? CraWindow)?.trafficLightsHidden = !sidebarVisible && !usesTopLayout\n            (window as? CraWindow)?.positionTrafficLights()\n            shell.needsLayout = true\n            shell.layoutSubtreeIfNeeded()\n        }\n        let space = focusedSpace"
+    },
+    {
+      "before": "        let loneBar = store.settings.showsBar(above: panes.count == 1 ? store.item(panes[0])?.tab?.url : nil)",
+      "after": "        let loneBar = !usesTopLayout && store.settings.showsBar(above: panes.count == 1 ? store.item(panes[0])?.tab?.url : nil)"
+    },
+    {
+      "before": "        let hidesBar = store.settings.hidesToolbar(above: panes.count == 1 ? store.item(panes[0])?.tab?.url : nil)",
+      "after": "        let hidesBar = !usesTopLayout && store.settings.hidesToolbar(above: panes.count == 1 ? store.item(panes[0])?.tab?.url : nil)"
+    },
+    {
+      "before": "(self.window as? CraWindow)?.trafficLightsHidden = !self.lastSidebarVisible",
+      "after": "(self.window as? CraWindow)?.trafficLightsHidden = !self.lastSidebarVisible && !self.usesTopLayout"
+    },
+    {
+      "before": "(window as? CraWindow)?.trafficLightsHidden = !lastSidebarVisible",
+      "after": "(window as? CraWindow)?.trafficLightsHidden = !lastSidebarVisible && !usesTopLayout"
+    },
+    {
+      "before": "(window as? CraWindow)?.trafficLightsHidden = !visible",
+      "after": "(window as? CraWindow)?.trafficLightsHidden = !visible && !usesTopLayout"
+    },
+    {
+      "before": "let shown = store.window(windowID).sidebarVisible || shell.slidingSidebar",
+      "after": "let shown = sidebarVisible || shell.slidingSidebar"
+    },
+    {
+      "before": "guard store.window(windowID).sidebarVisible else",
+      "after": "guard sidebarVisible else"
+    },
+    {
+      "before": "        let space = focusedSpace\n        // Every palette",
+      "after": "        if usesTopLayout, let selectedTabID, store.isPinned(selectedTabID),\n           !store.window(windowID).topOpenPinnedTabs.contains(selectedTabID) {\n            store.updateWindow(windowID) { $0.topOpenPinnedTabs.insert(selectedTabID) }\n        }\n        let space = focusedSpace\n        // Every palette"
+    },
+    {
+      "before": "        if store.isPinned(id) {\n            let panes = store.paneTabIDs(for: id)",
+      "after": "        if store.isPinned(id) {\n            let panes = store.paneTabIDs(for: id)\n            for session in store.prefs.windows {\n                store.updateWindow(session.id) { $0.topOpenPinnedTabs.subtract(panes) }\n            }"
+    }
+  ],
+  "Sources/Cra/UI/ShellView.swift": [
+    {
+      "before": "    let contentContainer = NSView()",
+      "after": "    let contentContainer = NSView()\n    var topChromeHost: NSView? {\n        didSet {\n            oldValue?.removeFromSuperview()\n            if let topChromeHost { addSubview(topChromeHost) }\n            needsLayout = true\n        }\n    }\n    var usesTopLayout = false { didSet { if usesTopLayout != oldValue { needsLayout = true } } }\n    private var topChromeHeight: CGFloat {\n        TopChromeLayout.reservedHeight(layout: usesTopLayout ? .top : .sidebar, pageFullscreen: contentFullscreen)\n    }"
+    },
+    {
+      "before": "        guard sidebarSide == .right else { return 0 }",
+      "after": "        guard !usesTopLayout, sidebarSide == .right else { return 0 }"
+    },
+    {
+      "before": "        f.content = sidebarSide.place(f.content, in: bounds)\n        return f",
+      "after": "        f.content = sidebarSide.place(f.content, in: bounds)\n        let reserved = TopChromeLayout.reservedHeight(layout: usesTopLayout ? .top : .sidebar, pageFullscreen: fullscreen)\n        f.content = TopChromeLayout.contentFrame(f.content, reserving: reserved)\n        f.sidebar = TopChromeLayout.contentFrame(f.sidebar, reserving: reserved)\n        f.handle = TopChromeLayout.contentFrame(f.handle, reserving: reserved)\n        return f"
+    },
+    {
+      "before": "        backgroundHost.frame = bounds\n        if animatingFrames",
+      "after": "        backgroundHost.frame = bounds\n        topChromeHost?.isHidden = topChromeHeight == 0\n        topChromeHost?.frame = NSRect(x: 0, y: max(0, bounds.height - topChromeHeight), width: bounds.width, height: topChromeHeight)\n        if animatingFrames"
+    }
+  ],
+  "Sources/Cra/UI/Settings/GeneralPane.swift": [
+    {
+      "before": "            CraLanguageCard()",
+      "after": "            CraLanguageCard()\n            CraLayoutCard()"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/SettingsSearch.swift": [
+    {
+      "before": "        let searchable = entries == SettingsIndex.entries ? entries + [languageEntry] : entries",
+      "after": "        let layoutEntry = SettingsEntry(tab: .general, section: \"\", title: \"Browser layout\", detail: \"Sidebar tabs, top tabs and bookmarks. Switch instantly without moving your tabs.\", marked: true)\n        let searchable = entries == SettingsIndex.entries ? entries + [languageEntry, layoutEntry] : entries"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/Sharing.swift": [
+    {
+      "before": "    public static let unreportedSettings: Set<String> = [",
+      "after": "    public static let unreportedSettings: Set<String> = [\n        \"browserLayout\", // Community UI preference: keep it out of upstream usage reports."
+    }
+  ],
+  "Sources/Cra/UI/Settings/TabsPane.swift": [
+    {
+      "before": "                        AddressBarTile(placement: placement, selection: $store.settings.addressBarPlacement)",
+      "after": "                        AddressBarTile(placement: placement, selection: $store.settings.addressBarPlacement)\n                            .disabled(store.settings.browserLayout == .top)"
+    },
+    {
+      "before": "            // #305: onboarding's \"Choose where the address bar goes\". Arc keeps it in View ▸ Show Toolbar.",
+      "after": "            if store.settings.browserLayout == .top {\n                SettingsFootnote(CraL10n.text(\"The top layout always shows the address bar. The placement below applies to the sidebar layout.\"))\n            }\n            // #305: onboarding's \"Choose where the address bar goes\". Arc keeps it in View ▸ Show Toolbar."
+    }
+  ]
+}

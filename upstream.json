@@ -188,6 +188,9 @@
     "scripts/test-folder-glyph.sh": "3d20b0ca7282e8538e14e3fb9405ba816f8ba4ef761a7d93726b762be835a6c0",
     "scripts/test-ask-on-page-content.sh": "ef8f31244f54aefe01fc94b4dc25fa53f5184f564bc9fc38e28d568c9e234c91",
     "scripts/test-link-summary-panel.sh": "a783587e9a430e697f6421936c80d98c4467bca5640e913aa7afc6a780d5d26b",
-    "scripts/test-dns-provider-menu.sh": "9cf6e2e912e0416c2cb43ed7751927c07ab2782346b1e9e7d2ee0f615bb29471"
+    "scripts/test-dns-provider-menu.sh": "9cf6e2e912e0416c2cb43ed7751927c07ab2782346b1e9e7d2ee0f615bb29471",
+    "Sources/Cra/Services/SidebarStore.swift": "f7666d9405788128be538a9f971063e37f80111e88e12a4ed80872280504cd4b",
+    "Sources/Cra/UI/ShellView.swift": "ef896318eded0feabacd019c049243836fe7c20b579640f0db6691ac28f64c12",
+    "Packages/CraCore/Sources/CraCore/Sharing.swift": "22726375efb24acf86d3d7789a6cc92b7daca3e106659dd545535a4748acf007"
   }
 }
