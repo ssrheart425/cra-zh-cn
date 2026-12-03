@@ -4,6 +4,16 @@
 
 Cra 的菜单、侧栏和设置使用 Swift / AppKit / SwiftUI 实现，网页扩展无法完整修改它们。本项目提供经过版本校验的源码补丁和构建工具，生成独立的 **Cra 中文版.app**。
 
+## 下载安装（无需 Python 或 Xcode）
+
+从 [GitHub Releases](https://github.com/ssrheart425/cra-zh-cn/releases) 下载 **`Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg`**，打开后把 **Cra 中文版** 拖到 **Applications（应用程序）**，再从应用程序中启动。
+
+- 这是编译好的完整应用，包含浏览器引擎；不需要安装 Python、Xcode 或原版 Cra。
+- 当前安装包适用于 **Apple 芯片 Mac（arm64）**。最低系统要求为 macOS 14，实机验证环境为 macOS 26.2；暂不提供 Intel 包。
+- 请下载 `.dmg` 附件；GitHub 自动提供的 `Source code` 是供开发者使用的源码。
+- 当前包是 **临时签名、未经 Apple 公证的社区预览版**，首次打开可能被 macOS 拦截。确认下载来源和校验值后，可参考 [Apple 的打开说明](https://support.apple.com/zh-cn/102445)，由你在「系统设置 → 隐私与安全性」中决定是否允许打开。
+- 同一 Release 附有 `SHA256SUMS.txt`，用于验证下载文件是否完整；校验值不等同于 Apple 公证。
+
 ## 当前覆盖
 
 - 161 个源文件中的 2,407 处字符串表达式，包含 1,837 种原文。
@@ -14,7 +24,7 @@ Cra 的菜单、侧栏和设置使用 Swift / AppKit / SwiftUI 实现，网页�
 
 数量表示已收录的源码表达式，**不代表整个浏览器 100% 汉化**。Chromium 自带页面、第三方扩展、网页内容、在线帮助、部分底层错误和开发诊断信息不在本项目的完整翻译范围内。具体边界见 [翻译规范与范围](docs/TRANSLATION.md)。
 
-## 本地构建
+## 从源码构建（仅开发者需要）
 
 需要 macOS、Git、Python 3，以及已完成首次初始化的完整 Xcode。当前验证环境为 Apple silicon / Xcode 26.6；Intel 构建尚未验证。
 
@@ -36,7 +46,7 @@ python3 tools/build.py
 python3 tools/build.py --work-dir .work/build-2 --output 'dist/Cra 中文版 2.app'
 ```
 
-默认是本机临时签名，不是经过 Apple 公证的发行安装包。公开分发二进制前，需要自行完成 Developer ID 签名、公证和引擎许可检查；本仓库先提供可审查、可自行构建的源码。
+默认使用临时签名。要提供经过 Apple 验证的安装体验，发布者需要自己的 Developer ID 证书并完成公证。本项目目前如实提供未公证的社区预览包，包含对应许可声明。维护者打包方式见 [发布说明](docs/RELEASING.md)。
 
 ## 与原版并存
 

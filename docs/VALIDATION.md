@@ -15,6 +15,14 @@
 - 新应用的独立 bundle ID、中文默认值、上游更新源移除均已核对。
 - `codesign --verify --deep --strict` 对中文应用和未修改的原版应用均通过。此检查只验证签名结构完整性，不表示 Apple 公证或 Developer ID 身份认证。
 
+## Releases 安装包
+
+- 提供 Apple 芯片版 `Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg` 和 `SHA256SUMS.txt`；安装和浏览无需 Python、Node.js、Xcode 或预装原版 Cra。
+- `hdiutil verify` 与 SHA-256 检查通过；已只读挂载并核对应用版本、arm64 架构和 Applications 链接。
+- 挂载后的应用通过签名完整性及上游动态库路径检查，并与已完成启动验证的本机安装版本逐文件一致。打包未重新编译或改动应用。
+- 包含 Cra / 本地化 MIT 许可证、Chromium / Sparkle 许可证、资源声明，以及从待发布引擎提取的完整 Chromium 署名页面。
+- 当前未使用 Developer ID 签名，也未经 Apple 公证。本机 `spctl --assess --type execute` 返回拒绝；没有声称通过 Gatekeeper。其他 Mac 的首次下载启动也可能被系统拦截，需要使用者自行决定是否允许。
+
 ## 行为与回归
 
 - 4 项中文 Swift 测试通过：稳定标识不变、权限来源/类型保留、中文菜单与未知文字回退、中英文设置搜索。

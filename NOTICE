@@ -8,10 +8,14 @@ Reviewed commit: 4eccff69225cf84c7ebde0daeedefacc11e210dc
 Upstream source excerpts: Copyright (c) 2026 Victor Kildahl, MIT License.
 Localization code and translations: Copyright (c) 2026 cra-zh-cn contributors, MIT License.
 
-The repository contains localization source, reviewed source excerpts and build
-tools. It does not include Chromium, Sparkle or a prebuilt browser binary.
-Those components and upstream assets retain their own licenses and attribution
-requirements. The upstream build copies its resources/licenses into the app.
+The Git repository contains localization source, reviewed source excerpts and
+build/packaging tools. GitHub Release disk images additionally bundle Cra's
+Chromium engine, Sparkle and upstream resources. Those components and upstream
+assets retain their own licenses and attribution requirements.
+Release disk images include a Licenses directory with Cra/localization's MIT
+license, Chromium's license, the credits extracted from the bundled engine,
+Sparkle's license and the upstream resource notices. The app also preserves its
+resources/licenses and the engine's embedded chrome://credits resource.
 Redistributors must preserve the corresponding notices and comply with the
 licenses of every bundled dependency; this project's MIT license does not
 relicense them. Product names and trademarks belong to their respective owners.

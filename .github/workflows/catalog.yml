@@ -11,6 +11,10 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Generated lookup table
         run: python3 tools/render.py --check
+      - name: Packaging helper syntax
+        run: |
+          bash -n tools/package-dmg.sh
+          node --check tools/extract-credits.mjs
       - name: Check pinned upstream and apply
         run: |
           git clone --depth 1 --branch v0.1.62 https://github.com/VictorKildahl/cra.git .work/upstream
