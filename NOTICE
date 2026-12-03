@@ -1,0 +1,17 @@
+Cra Chinese community localization
+
+This is an independent community project, not an official Cra release.
+
+Upstream Cra: https://github.com/VictorKildahl/cra
+Reviewed release: v0.1.62
+Reviewed commit: 4eccff69225cf84c7ebde0daeedefacc11e210dc
+Upstream source excerpts: Copyright (c) 2026 Victor Kildahl, MIT License.
+Localization code and translations: Copyright (c) 2026 cra-zh-cn contributors, MIT License.
+
+The repository contains localization source, reviewed source excerpts and build
+tools. It does not include Chromium, Sparkle or a prebuilt browser binary.
+Those components and upstream assets retain their own licenses and attribution
+requirements. The upstream build copies its resources/licenses into the app.
+Redistributors must preserve the corresponding notices and comply with the
+licenses of every bundled dependency; this project's MIT license does not
+relicense them. Product names and trademarks belong to their respective owners.

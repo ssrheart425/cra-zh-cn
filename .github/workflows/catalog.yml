@@ -1,0 +1,20 @@
+name: Localization checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Catalog and interpolation tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Generated lookup table
+        run: python3 tools/render.py --check
+      - name: Check pinned upstream and apply
+        run: |
+          git clone --depth 1 --branch v0.1.62 https://github.com/VictorKildahl/cra.git .work/upstream
+          test "$(git -C .work/upstream rev-parse HEAD)" = 4eccff69225cf84c7ebde0daeedefacc11e210dc
+          python3 tools/apply.py .work/upstream --check
+          python3 tools/apply.py .work/upstream
+          python3 -I .work/upstream/scripts/settings-index.py --check

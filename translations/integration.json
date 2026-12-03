@@ -1,0 +1,228 @@
+{
+  "Sources/Cra/Services/Persistence.swift": [
+    {
+      "before": "let folder = Bundle.main.bundleIdentifier == \"dk.kildahl.cra.dev\" ? \"CraDev\" : \"Cra\"",
+      "after": "let folder = Bundle.main.bundleIdentifier == \"io.github.ssrheart425.cra.zh\" ? \"CraChinese\" : (Bundle.main.bundleIdentifier == \"dk.kildahl.cra.dev\" ? \"CraDev\" : \"Cra\")"
+    }
+  ],
+  "Sources/Cra/UI/Settings/GeneralPane.swift": [
+    {
+      "before": "        SettingsCardPane {",
+      "after": "        SettingsCardPane {\n            CraLanguageCard()"
+    },
+    {
+      "before": "isOn: $updater.automaticallyUpdates",
+      "after": "isOn: Binding(get: { updater.isAvailable && updater.automaticallyUpdates }, set: { updater.automaticallyUpdates = $0 })"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/SiteMoreMenu.swift": [
+    {
+      "before": "public var title: String { rawValue }",
+      "after": "public var title: String { CraL10n.text(rawValue) }"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/SettingsSearch.swift": [
+    {
+      "before": "self.section = section",
+      "after": "self.section = CraL10n.text(section)"
+    },
+    {
+      "before": "self.title = title",
+      "after": "self.title = CraL10n.text(title)"
+    },
+    {
+      "before": "self.detail = detail",
+      "after": "self.detail = CraL10n.text(detail)"
+    },
+    {
+      "before": "let title = words(e.title), place = words(e.section + \" \" + e.tab.title), detail = words(e.detail)",
+      "after": "let title = words(CraL10n.searchAliases(e.title)), place = words(CraL10n.searchAliases(e.section) + \" \" + CraL10n.searchAliases(e.tab.title)), detail = words(CraL10n.searchAliases(e.detail))"
+    },
+    {
+      "before": "title.contains(where: { $0.hasPrefix(t) })",
+      "after": "title.contains(where: { matches($0, term: t) })"
+    },
+    {
+      "before": "place.contains(where: { $0.hasPrefix(t) })",
+      "after": "place.contains(where: { matches($0, term: t) })"
+    },
+    {
+      "before": "detail.contains(where: { $0.hasPrefix(t) })",
+      "after": "detail.contains(where: { matches($0, term: t) })"
+    },
+    {
+      "before": "    /// Lowercased, accent-free words:",
+      "after": "    // Han text is not separated by spaces: “标签页” must match “重新打开标签页”.\n    static func matches(_ word: String, term: String) -> Bool {\n        let han = term.unicodeScalars.contains { (0x3400...0x9FFF).contains($0.value) || (0x20000...0x3134F).contains($0.value) }\n        return han ? word.contains(term) : word.hasPrefix(term)\n    }\n\n    /// Lowercased, accent-free words:"
+    },
+    {
+      "before": "for (order, e) in entries.enumerated() {",
+      "after": "let languageEntry = SettingsEntry(tab: .general, section: \"\", title: \"Interface language\", detail: \"Applies after restarting Cra.\", marked: true)\n        let searchable = entries == SettingsIndex.entries ? entries + [languageEntry] : entries\n        for (order, e) in searchable.enumerated() {"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/BrowserLanguages.swift": [
+    {
+      "before": "Locale(identifier: \"en_US\")",
+      "after": "Locale(identifier: CraL10n.isChinese ? \"zh_Hans\" : \"en_US\")"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/PageTranslation.swift": [
+    {
+      "before": "Locale(identifier: \"en_US\")",
+      "after": "Locale(identifier: CraL10n.isChinese ? \"zh_Hans\" : \"en_US\")"
+    }
+  ],
+  "Packages/CraCore/Sources/CraCore/PermissionPrompt.swift": [
+    {
+      "before": "items.dropLast().joined(separator: \", \")",
+      "after": "items.dropLast().joined(separator: CraL10n.isChinese ? \"、\" : \", \")"
+    }
+  ],
+  "resources/Info.plist": [
+    {
+      "before": "<string>__VERSION__</string>",
+      "after": "<string>__VERSION__</string>\n\t<key>CraInterfaceLanguage</key>\n\t<string>zh-Hans</string>"
+    },
+    {
+      "before": "\t\t<string>en-GB</string>",
+      "after": "\t\t<string>en-GB</string>\n\t\t<string>zh-Hans</string>"
+    },
+    {
+      "before": "<key>CFBundleDisplayName</key>\n\t<string>Cra</string>",
+      "after": "<key>CFBundleDisplayName</key>\n\t<string>Cra 中文版</string>"
+    }
+  ],
+  "scripts/settings-index.py": [
+    {
+      "before": "import sys\n",
+      "after": "import sys\nimport importlib.util\n_spec = importlib.util.spec_from_file_location(\"cra_zh_source\", os.path.join(os.path.dirname(__file__), \"cra_zh_source.py\"))\n_localization = importlib.util.module_from_spec(_spec)\n_spec.loader.exec_module(_localization)\ncanonical_source = _localization.canonical_source\n"
+    },
+    {
+      "before": "src = open(os.path.join(ROOT, path), encoding=\"utf-8\").read()",
+      "after": "src = canonical_source(ROOT, path, open(os.path.join(ROOT, path), encoding=\"utf-8\").read())"
+    }
+  ],
+  "Sources/Cra/UI/Onboarding/ImportFlowViews.swift": [
+    {
+      "before": ".accessibilityLabel(available ? source.rawValue :",
+      "after": ".accessibilityLabel(available ? CraL10n.text(source.rawValue) :"
+    }
+  ],
+  "Tests/test-browser-manager.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF \\\n  -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Packages/CraCore/Sources/CraCore/FaviconKey.swift Packages/CraCore/Sources/CraCore/FavoriteSelectionTint.swift Sources/Cra/Services/FaviconCache.swift Packages/CraCore/Sources/CraCore/TabCustomIcon.swift Packages/CraCore/Sources/CraCore/LinkRouting.swift \\\n  \"$MANAGER_SOURCE\" Sources/Cra/Services/PageCloseAsk.swift Packages/CraCore/Sources/CraCore/PageCloseQuestion.swift Packages/CraCore/Sources/CraCore/CookieBanners.swift Sources/Cra/Services/BrowserManager+AskOnPage.swift Sources/Cra/Services/AskOnPagePageSource.swift Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/AskOnPage.swift Packages/CraCore/Sources/CraCore/AskOnPagePrompt.swift Packages/CraCore/Sources/CraCore/AskOnPageContent.swift Sources/Cra/Services/NowPlaying.swift Packages/CraCore/Sources/CraCore/NowPlayingIsland.swift Sources/Cra/Services/NowPlayingArtwork.swift Sources/Cra/Services/PageScript.swift Sources/Cra/Services/Scheduler.swift Sources/Cra/Services/DevToolsToggle.swift Sources/Cra/Services/CraLog.swift Sources/Cra/Services/PageProbe.swift Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift \\\n  Sources/Cra/Perf/Perf.swift Packages/CraCore/Sources/CraCore/Perf/*.swift Packages/CraCore/Sources/CraCore/DateComparison.swift Packages/CraCore/Sources/CraCore/ExtensionPageRetry.swift Packages/CraCore/Sources/CraCore/PermissionPrompt.swift Packages/CraCore/Sources/CraCore/PermissionAsk.swift Sources/Cra/Services/CaptureAccess.swift Packages/CraCore/Sources/CraCore/TabSleepPolicy.swift Packages/CraCore/Sources/CraCore/RetainedPageBudget.swift Packages/CraCore/Sources/CraCore/MemoryReclaim.swift Packages/CraCore/Sources/CraCore/SparePage.swift Sources/Cra/Services/SparePages.swift Packages/CraCore/Sources/CraCore/ProtectedMedia.swift Packages/CraCore/Sources/CraCore/ProtectedVideos.swift Packages/CraCore/Sources/CraCore/PageHistory.swift Packages/CraCore/Sources/CraCore/HistoryTitle.swift Sources/Cra/Services/PageHistoryStore.swift Sources/Cra/Services/WebKit/PageEngines.swift Tests/Support/ManualScheduler.swift Tests/BrowserManagerSupport/AppServices.swift \\\n  Packages/CraCore/Sources/CraCore/DialogActions.swift Packages/CraCore/Sources/CraCore/PageViewFit.swift Packages/CraCore/Sources/CraCore/Boost.swift Packages/CraCore/Sources/CraCore/BoostWheel.swift Packages/CraCore/Sources/CraCore/PictureInPictureLayout.swift Packages/CraCore/Sources/CraCore/PictureInPictureRequest.swift Packages/CraCore/Sources/CraCore/PictureInPictureThrow.swift Packages/CraCore/Sources/CraCore/WebKitPictureInPicture.swift Packages/CraCore/Sources/CraCore/LinkSplitClick.swift Packages/CraCore/Sources/CraCore/LittleWindowTrigger.swift Packages/CraCore/Sources/CraCore/KeyChord.swift Packages/CraCore/Sources/CraCore/PageTranslation.swift Packages/CraCore/Sources/CraCore/BlockedPopups.swift Packages/CraCore/Sources/CraCore/PlayerCardSession.swift Packages/CraCore/Sources/CraCore/AudibleHold.swift Sources/Cra/Services/BrowserManager+BlockedPopups.swift Packages/CraCore/Sources/CraCore/DevToolsPlaceholder.swift Packages/CraCore/Sources/CraCore/DevToolsFrontendCalls.swift Packages/CraCore/Sources/CraCore/PageInfoBar.swift Packages/CraCore/Sources/CraCore/ExclusiveAccessNotice.swift Sources/Cra/Services/BrowserManager+Translation.swift Packages/CraCore/Sources/CraCore/ToolbarColor.swift Sources/Cra/Services/ToolbarSampler.swift Tests/BrowserManagerLifecycleTests.swift -o \"$TEST_DIR/lifecycle-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF \\\n  -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Packages/CraCore/Sources/CraCore/FaviconKey.swift Packages/CraCore/Sources/CraCore/FavoriteSelectionTint.swift Sources/Cra/Services/FaviconCache.swift Packages/CraCore/Sources/CraCore/TabCustomIcon.swift Packages/CraCore/Sources/CraCore/LinkRouting.swift \\\n  \"$MANAGER_SOURCE\" Sources/Cra/Services/PageCloseAsk.swift Packages/CraCore/Sources/CraCore/PageCloseQuestion.swift Packages/CraCore/Sources/CraCore/CookieBanners.swift Sources/Cra/Services/BrowserManager+AskOnPage.swift Sources/Cra/Services/AskOnPagePageSource.swift Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/AskOnPage.swift Packages/CraCore/Sources/CraCore/AskOnPagePrompt.swift Packages/CraCore/Sources/CraCore/AskOnPageContent.swift Sources/Cra/Services/NowPlaying.swift Packages/CraCore/Sources/CraCore/NowPlayingIsland.swift Sources/Cra/Services/NowPlayingArtwork.swift Sources/Cra/Services/PageScript.swift Sources/Cra/Services/Scheduler.swift Sources/Cra/Services/DevToolsToggle.swift Sources/Cra/Services/CraLog.swift Sources/Cra/Services/PageProbe.swift Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift \\\n  Sources/Cra/Perf/Perf.swift Packages/CraCore/Sources/CraCore/Perf/*.swift Packages/CraCore/Sources/CraCore/DateComparison.swift Packages/CraCore/Sources/CraCore/ExtensionPageRetry.swift Packages/CraCore/Sources/CraCore/PermissionPrompt.swift Packages/CraCore/Sources/CraCore/PermissionAsk.swift Sources/Cra/Services/CaptureAccess.swift Packages/CraCore/Sources/CraCore/TabSleepPolicy.swift Packages/CraCore/Sources/CraCore/RetainedPageBudget.swift Packages/CraCore/Sources/CraCore/MemoryReclaim.swift Packages/CraCore/Sources/CraCore/SparePage.swift Sources/Cra/Services/SparePages.swift Packages/CraCore/Sources/CraCore/ProtectedMedia.swift Packages/CraCore/Sources/CraCore/ProtectedVideos.swift Packages/CraCore/Sources/CraCore/PageHistory.swift Packages/CraCore/Sources/CraCore/HistoryTitle.swift Sources/Cra/Services/PageHistoryStore.swift Sources/Cra/Services/WebKit/PageEngines.swift Tests/Support/ManualScheduler.swift Tests/BrowserManagerSupport/AppServices.swift \\\n  Packages/CraCore/Sources/CraCore/DialogActions.swift Packages/CraCore/Sources/CraCore/PageViewFit.swift Packages/CraCore/Sources/CraCore/Boost.swift Packages/CraCore/Sources/CraCore/BoostWheel.swift Packages/CraCore/Sources/CraCore/PictureInPictureLayout.swift Packages/CraCore/Sources/CraCore/PictureInPictureRequest.swift Packages/CraCore/Sources/CraCore/PictureInPictureThrow.swift Packages/CraCore/Sources/CraCore/WebKitPictureInPicture.swift Packages/CraCore/Sources/CraCore/LinkSplitClick.swift Packages/CraCore/Sources/CraCore/LittleWindowTrigger.swift Packages/CraCore/Sources/CraCore/KeyChord.swift Packages/CraCore/Sources/CraCore/PageTranslation.swift Packages/CraCore/Sources/CraCore/BlockedPopups.swift Packages/CraCore/Sources/CraCore/PlayerCardSession.swift Packages/CraCore/Sources/CraCore/AudibleHold.swift Sources/Cra/Services/BrowserManager+BlockedPopups.swift Packages/CraCore/Sources/CraCore/DevToolsPlaceholder.swift Packages/CraCore/Sources/CraCore/DevToolsFrontendCalls.swift Packages/CraCore/Sources/CraCore/PageInfoBar.swift Packages/CraCore/Sources/CraCore/ExclusiveAccessNotice.swift Sources/Cra/Services/BrowserManager+Translation.swift Packages/CraCore/Sources/CraCore/ToolbarColor.swift Sources/Cra/Services/ToolbarSampler.swift Tests/BrowserManagerLifecycleTests.swift -o \"$TEST_DIR/lifecycle-tests\""
+    }
+  ],
+  "scripts/test-ask-on-page-content.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/AskOnPageContent.swift\" \\\n  Tests/AskOnPageContentTests.swift -o \"$TEST_DIR/ask-content-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/AskOnPageContent.swift\" \\\n  Tests/AskOnPageContentTests.swift -o \"$TEST_DIR/ask-content-tests\""
+    }
+  ],
+  "scripts/test-ask-on-page-quotes.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/AskOnPageContent.swift\" \\\n  \"$TEST_DIR/Export.swift\" -o \"$TEST_DIR/ask-quote-export\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/AskOnPageContent.swift\" \\\n  \"$TEST_DIR/Export.swift\" -o \"$TEST_DIR/ask-quote-export\""
+    }
+  ],
+  "scripts/test-ask-on-page-service.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/ObserveChanges.swift\" \"$C/FindBarPlacement.swift\" \\\n  Sources/Cra/Services/AskOnPageService.swift Sources/Cra/Services/Scheduler.swift \\\n  Sources/Cra/UI/AskOnPageCard.swift Sources/Cra/UI/Overlays.swift Sources/Cra/UI/AppKitControls.swift \"$C/FirstClick.swift\" \"$C/LinkPreview.swift\" \"$C/KeyChord.swift\" \\\n  Tests/Support/ManualScheduler.swift Sources/Cra/Services/AskOnPagePageSource.swift Tests/AskOnPageSupport/BrowserServices.swift Tests/AskOnPageSupport/AppServices.swift Tests/AskOnPageSupport/CardServices.swift \\\n  \"$TEST_DIR/SelectionWindow+Production.swift\" Tests/AskOnPageSelectionTests.swift \\\n  Tests/AskOnPageControllerTests.swift Tests/AskOnPageServiceTests.swift -o \"$TEST_DIR/ask-service-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SpaceTheme.swift\" \"$C/AskOnPage.swift\" \"$C/AskOnPagePrompt.swift\" \"$C/ObserveChanges.swift\" \"$C/FindBarPlacement.swift\" \\\n  Sources/Cra/Services/AskOnPageService.swift Sources/Cra/Services/Scheduler.swift \\\n  Sources/Cra/UI/AskOnPageCard.swift Sources/Cra/UI/Overlays.swift Sources/Cra/UI/AppKitControls.swift \"$C/FirstClick.swift\" \"$C/LinkPreview.swift\" \"$C/KeyChord.swift\" \\\n  Tests/Support/ManualScheduler.swift Sources/Cra/Services/AskOnPagePageSource.swift Tests/AskOnPageSupport/BrowserServices.swift Tests/AskOnPageSupport/AppServices.swift Tests/AskOnPageSupport/CardServices.swift \\\n  \"$TEST_DIR/SelectionWindow+Production.swift\" Tests/AskOnPageSelectionTests.swift \\\n  Tests/AskOnPageControllerTests.swift Tests/AskOnPageServiceTests.swift -o \"$TEST_DIR/ask-service-tests\""
+    }
+  ],
+  "scripts/test-dns-provider-menu.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/SecureDNS.swift Sources/Cra/UI/Settings/DNSProviderMenu.swift \\\n  Tests/DNSProviderMenuTests.swift -o \"$TEST_DIR/dns-menu-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/SecureDNS.swift Sources/Cra/UI/Settings/DNSProviderMenu.swift \\\n  Tests/DNSProviderMenuTests.swift -o \"$TEST_DIR/dns-menu-tests\""
+    }
+  ],
+  "scripts/test-easel-canvas.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/Easel.swift Packages/CraCore/Sources/CraCore/EaselResize.swift Packages/CraCore/Sources/CraCore/EaselObjects.swift Packages/CraCore/Sources/CraCore/EaselHistory.swift Packages/CraCore/Sources/CraCore/EaselSnap.swift Packages/CraCore/Sources/CraCore/EaselLinkMetadata.swift Packages/CraCore/Sources/CraCore/EaselToolbar.swift Packages/CraCore/Sources/CraCore/EaselTextBox.swift Packages/CraCore/Sources/CraCore/EaselSelection.swift Packages/CraCore/Sources/CraCore/EaselCanvas.swift Packages/CraCore/Sources/CraCore/EaselMakeSpace.swift \\\n  Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/EaselTones.swift Sources/Cra/UI/Easel/EaselCanvasView.swift Sources/Cra/UI/Easel/EaselCards.swift \\\n  Packages/CraCore/Sources/CraCore/CaptureEditorLayout.swift Sources/Cra/UI/Windows/CaptureEditing.swift Sources/Cra/UI/Windows/CaptureEditor.swift \\\n  Tests/EaselCanvasSupport/AppServices.swift Tests/EaselCanvasTests.swift -o \"$TEST_DIR/easel-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/Easel.swift Packages/CraCore/Sources/CraCore/EaselResize.swift Packages/CraCore/Sources/CraCore/EaselObjects.swift Packages/CraCore/Sources/CraCore/EaselHistory.swift Packages/CraCore/Sources/CraCore/EaselSnap.swift Packages/CraCore/Sources/CraCore/EaselLinkMetadata.swift Packages/CraCore/Sources/CraCore/EaselToolbar.swift Packages/CraCore/Sources/CraCore/EaselTextBox.swift Packages/CraCore/Sources/CraCore/EaselSelection.swift Packages/CraCore/Sources/CraCore/EaselCanvas.swift Packages/CraCore/Sources/CraCore/EaselMakeSpace.swift \\\n  Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/EaselTones.swift Sources/Cra/UI/Easel/EaselCanvasView.swift Sources/Cra/UI/Easel/EaselCards.swift \\\n  Packages/CraCore/Sources/CraCore/CaptureEditorLayout.swift Sources/Cra/UI/Windows/CaptureEditing.swift Sources/Cra/UI/Windows/CaptureEditor.swift \\\n  Tests/EaselCanvasSupport/AppServices.swift Tests/EaselCanvasTests.swift -o \"$TEST_DIR/easel-tests\""
+    },
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -module-cache-path \"$TEST_DIR/cache\" -I \"$TEST_DIR/bridge\" \\\n  Packages/CraCore/Sources/CraCore/Easel.swift Packages/CraCore/Sources/CraCore/EaselResize.swift Packages/CraCore/Sources/CraCore/EaselObjects.swift Packages/CraCore/Sources/CraCore/EaselHistory.swift Packages/CraCore/Sources/CraCore/EaselSnap.swift Packages/CraCore/Sources/CraCore/EaselLinkMetadata.swift Packages/CraCore/Sources/CraCore/EaselToolbar.swift Packages/CraCore/Sources/CraCore/EaselTextBox.swift Packages/CraCore/Sources/CraCore/EaselSelection.swift Packages/CraCore/Sources/CraCore/EaselCanvas.swift Packages/CraCore/Sources/CraCore/EaselMakeSpace.swift \\\n  Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/EaselTones.swift Sources/Cra/UI/Easel/EaselCanvasView.swift Sources/Cra/UI/Easel/EaselCards.swift \\\n  Sources/Cra/UI/Easel/EaselBrowser.swift Tests/EaselCanvasSupport/BrowserServices.swift \\\n  Tests/EaselBrowserTests.swift \"$TEST_DIR/bridge.o\" -o \"$TEST_DIR/easel-browser-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -module-cache-path \"$TEST_DIR/cache\" -I \"$TEST_DIR/bridge\" \\\n  Packages/CraCore/Sources/CraCore/Easel.swift Packages/CraCore/Sources/CraCore/EaselResize.swift Packages/CraCore/Sources/CraCore/EaselObjects.swift Packages/CraCore/Sources/CraCore/EaselHistory.swift Packages/CraCore/Sources/CraCore/EaselSnap.swift Packages/CraCore/Sources/CraCore/EaselLinkMetadata.swift Packages/CraCore/Sources/CraCore/EaselToolbar.swift Packages/CraCore/Sources/CraCore/EaselTextBox.swift Packages/CraCore/Sources/CraCore/EaselSelection.swift Packages/CraCore/Sources/CraCore/EaselCanvas.swift Packages/CraCore/Sources/CraCore/EaselMakeSpace.swift \\\n  Packages/CraCore/Sources/CraCore/SpaceTheme.swift Packages/CraCore/Sources/CraCore/EaselTones.swift Sources/Cra/UI/Easel/EaselCanvasView.swift Sources/Cra/UI/Easel/EaselCards.swift \\\n  Sources/Cra/UI/Easel/EaselBrowser.swift Tests/EaselCanvasSupport/BrowserServices.swift \\\n  Tests/EaselBrowserTests.swift \"$TEST_DIR/bridge.o\" -o \"$TEST_DIR/easel-browser-tests\""
+    }
+  ],
+  "scripts/test-extension-store-migration.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Packages/CraCore/Sources/CraCore/ExtensionProfiles.swift \\\n  Packages/CraCore/Sources/CraCore/WebStoreInstalls.swift \\\n  Packages/CraCore/Sources/CraCore/SharedExtensions.swift \\\n  Packages/CraCore/Sources/CraCore/UnpackedCopies.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionCopyRemovals.swift \\\n  Packages/CraCore/Sources/CraCore/PinnedExtensions.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionActionState.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionBadge.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionIcons.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionProxyControl.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionIncognito.swift \\\n  Packages/CraCore/Sources/CraCore/OtherBrowserData.swift \\\n  Sources/Cra/Services/Import/ExtensionImporter.swift Sources/Cra/Services/ExtensionStore.swift \\\n  Tests/ExtensionStoreSupport/AppServices.swift Tests/ExtensionStoreMigrationTests.swift \\\n  -o \"$TEST_DIR/extension-migration-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Packages/CraCore/Sources/CraCore/ExtensionProfiles.swift \\\n  Packages/CraCore/Sources/CraCore/WebStoreInstalls.swift \\\n  Packages/CraCore/Sources/CraCore/SharedExtensions.swift \\\n  Packages/CraCore/Sources/CraCore/UnpackedCopies.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionCopyRemovals.swift \\\n  Packages/CraCore/Sources/CraCore/PinnedExtensions.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionActionState.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionBadge.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionIcons.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionProxyControl.swift \\\n  Packages/CraCore/Sources/CraCore/ExtensionIncognito.swift \\\n  Packages/CraCore/Sources/CraCore/OtherBrowserData.swift \\\n  Sources/Cra/Services/Import/ExtensionImporter.swift Sources/Cra/Services/ExtensionStore.swift \\\n  Tests/ExtensionStoreSupport/AppServices.swift Tests/ExtensionStoreMigrationTests.swift \\\n  -o \"$TEST_DIR/extension-migration-tests\""
+    }
+  ],
+  "scripts/test-field-typing-undo.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/TypingUndoSteps.swift Sources/Cra/UI/CommandBar/FieldTypingUndo.swift Tests/FieldTypingUndoTests.swift \\\n  -o \"$TEST_DIR/field-typing-undo-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/TypingUndoSteps.swift Sources/Cra/UI/CommandBar/FieldTypingUndo.swift Tests/FieldTypingUndoTests.swift \\\n  -o \"$TEST_DIR/field-typing-undo-tests\""
+    }
+  ],
+  "scripts/test-filter-group-card.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/SidebarSide.swift \\\n  Packages/CraCore/Sources/CraCore/FloatingSidebarGeometry.swift Packages/CraCore/Sources/CraCore/PageMargin.swift Sources/Cra/UI/Settings/SettingsKit.swift Sources/Cra/UI/Settings/FilterListGroupCard.swift \\\n  Tests/FilterListGroupCardTests.swift -o \"$TEST_DIR/filter-group-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/SidebarSide.swift \\\n  Packages/CraCore/Sources/CraCore/FloatingSidebarGeometry.swift Packages/CraCore/Sources/CraCore/PageMargin.swift Sources/Cra/UI/Settings/SettingsKit.swift Sources/Cra/UI/Settings/FilterListGroupCard.swift \\\n  Tests/FilterListGroupCardTests.swift -o \"$TEST_DIR/filter-group-tests\""
+    }
+  ],
+  "scripts/test-folder-glyph.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/FolderSymbol.swift Sources/Cra/UI/Sidebar/FolderSymbolImages.swift \\\n  Tests/Support/LiveFolderMarks.swift \\\n  Sources/Cra/UI/Sidebar/List/FolderGlyphView.swift Tests/FolderGlyphTests.swift \\\n  -o \"$TEST_DIR/folder-glyph-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/FolderSymbol.swift Sources/Cra/UI/Sidebar/FolderSymbolImages.swift \\\n  Tests/Support/LiveFolderMarks.swift \\\n  Sources/Cra/UI/Sidebar/List/FolderGlyphView.swift Tests/FolderGlyphTests.swift \\\n  -o \"$TEST_DIR/folder-glyph-tests\""
+    }
+  ],
+  "scripts/test-link-summary-panel.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  $C/LinkSummary.swift $C/LinkSummaryCard.swift $C/LinkSummaryShareBitmap.swift $C/ThemeTones.swift $C/SpaceTheme.swift $C/SpaceThemeVariants.swift \\\n  \"$TEST_DIR/SiteKey.swift\" Sources/Cra/Services/Scheduler.swift Sources/Cra/UI/LinkSummaryPreview.swift Sources/Cra/UI/LinkSummaryShareImage.swift \\\n  Tests/LinkSummarySupport/LinkSummaryServiceStub.swift Tests/LinkSummaryPanelTests.swift -o \"$TEST_DIR/link-summary-panel-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  $C/LinkSummary.swift $C/LinkSummaryCard.swift $C/LinkSummaryShareBitmap.swift $C/ThemeTones.swift $C/SpaceTheme.swift $C/SpaceThemeVariants.swift \\\n  \"$TEST_DIR/SiteKey.swift\" Sources/Cra/Services/Scheduler.swift Sources/Cra/UI/LinkSummaryPreview.swift Sources/Cra/UI/LinkSummaryShareImage.swift \\\n  Tests/LinkSummarySupport/LinkSummaryServiceStub.swift Tests/LinkSummaryPanelTests.swift -o \"$TEST_DIR/link-summary-panel-tests\""
+    }
+  ],
+  "scripts/test-link-summary-service.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" \\\n  \"$C/LinkSummary.swift\" \"$C/LinkSummaryCard.swift\" \"$C/LinkSummaryShareBitmap.swift\" \"$C/ThemeTones.swift\" \"$C/SpaceTheme.swift\" \"$C/SpaceThemeVariants.swift\" \\\n  \"$TEST_DIR/SiteKey.swift\" \"$TEST_DIR/CraCEF.o\" Sources/Cra/Services/Scheduler.swift Tests/Support/ManualScheduler.swift \\\n  Sources/Cra/Services/LinkSummaryFetch.swift Sources/Cra/Services/LinkSummaryImageFetch.swift Sources/Cra/Services/LinkSummaryService.swift Sources/Cra/UI/LinkSummaryPreview.swift Sources/Cra/UI/LinkSummaryShareImage.swift \\\n  Tests/LinkSummarySupport/ModelAvailability.swift Tests/LinkSummaryFetchTests.swift Tests/LinkSummaryServiceTests.swift -o \"$TEST_DIR/link-summary-service-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" \\\n  \"$C/LinkSummary.swift\" \"$C/LinkSummaryCard.swift\" \"$C/LinkSummaryShareBitmap.swift\" \"$C/ThemeTones.swift\" \"$C/SpaceTheme.swift\" \"$C/SpaceThemeVariants.swift\" \\\n  \"$TEST_DIR/SiteKey.swift\" \"$TEST_DIR/CraCEF.o\" Sources/Cra/Services/Scheduler.swift Tests/Support/ManualScheduler.swift \\\n  Sources/Cra/Services/LinkSummaryFetch.swift Sources/Cra/Services/LinkSummaryImageFetch.swift Sources/Cra/Services/LinkSummaryService.swift Sources/Cra/UI/LinkSummaryPreview.swift Sources/Cra/UI/LinkSummaryShareImage.swift \\\n  Tests/LinkSummarySupport/ModelAvailability.swift Tests/LinkSummaryFetchTests.swift Tests/LinkSummaryServiceTests.swift -o \"$TEST_DIR/link-summary-service-tests\""
+    }
+  ],
+  "scripts/test-live-folder-plugins.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPlugin.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginPackage.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginOutput.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginProcess.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginConfiguration.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderModel.swift Packages/CraCore/Sources/CraCore/GitLabLiveClient.swift \\\n  Tests/LiveFolderPluginProcessTests.swift Tests/LiveFolderProviderTests.swift -o \"$TEST_DIR/plugin-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPlugin.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginPackage.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginOutput.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginProcess.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderPluginConfiguration.swift \\\n  Packages/CraCore/Sources/CraCore/LiveFolderModel.swift Packages/CraCore/Sources/CraCore/GitLabLiveClient.swift \\\n  Tests/LiveFolderPluginProcessTests.swift Tests/LiveFolderProviderTests.swift -o \"$TEST_DIR/plugin-tests\""
+    }
+  ],
+  "scripts/test-perf.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/Perf/*.swift Packages/CraCore/Sources/CraCore/DateComparison.swift Sources/Cra/Perf/Perf.swift Sources/Cra/Perf/MainLoopObserver.swift \\\n  Sources/Cra/Perf/PerfSamplers.swift Sources/Cra/Perf/PerfFiles.swift Sources/Cra/Perf/PerfRecorder.swift \\\n  Sources/Cra/Services/CraLog.swift Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift \\\n  Tests/PerfTests.swift -o \"$TEST_DIR/perf-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/Perf/*.swift Packages/CraCore/Sources/CraCore/DateComparison.swift Sources/Cra/Perf/Perf.swift Sources/Cra/Perf/MainLoopObserver.swift \\\n  Sources/Cra/Perf/PerfSamplers.swift Sources/Cra/Perf/PerfFiles.swift Sources/Cra/Perf/PerfRecorder.swift \\\n  Sources/Cra/Services/CraLog.swift Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift \\\n  Tests/PerfTests.swift -o \"$TEST_DIR/perf-tests\""
+    }
+  ],
+  "scripts/test-pip-corners.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Sources/Cra/UI/PictureInPicture/PictureInPictureControls.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPictureLayout.swift Packages/CraCore/Sources/CraCore/PictureInPictureScrubber.swift Packages/CraCore/Sources/CraCore/PictureInPictureThrow.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPictureGesture.swift \\\n  Tests/PictureInPictureCornersTests.swift \\\n  -o \"$TEST_DIR/pip-corners-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Sources/Cra/UI/PictureInPicture/PictureInPictureControls.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPictureLayout.swift Packages/CraCore/Sources/CraCore/PictureInPictureScrubber.swift Packages/CraCore/Sources/CraCore/PictureInPictureThrow.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPictureGesture.swift \\\n  Tests/PictureInPictureCornersTests.swift \\\n  -o \"$TEST_DIR/pip-corners-tests\""
+    }
+  ],
+  "scripts/test-pip-overlay.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF \\\n  -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Sources/Cra/UI/PictureInPicture/PictureInPictureChrome.swift Sources/Cra/UI/PictureInPicture/PictureInPictureControls.swift \\\n  Sources/Cra/UI/PictureInPicture/ChromiumPictureInPictureSeal.swift Sources/Cra/Services/TestGesture.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPicture*.swift \\\n  Tests/PictureInPictureSupport/AppServices.swift Tests/PictureInPictureOverlayTests.swift \\\n  -o \"$TEST_DIR/pip-overlay-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} -I \"$TEST_DIR\" -L \"$TEST_DIR\" -lCraCEF \\\n  -Xlinker -rpath -Xlinker \"$TEST_DIR\" \\\n  Sources/Cra/UI/PictureInPicture/PictureInPictureChrome.swift Sources/Cra/UI/PictureInPicture/PictureInPictureControls.swift \\\n  Sources/Cra/UI/PictureInPicture/ChromiumPictureInPictureSeal.swift Sources/Cra/Services/TestGesture.swift \\\n  Packages/CraCore/Sources/CraCore/PictureInPicture*.swift \\\n  Tests/PictureInPictureSupport/AppServices.swift Tests/PictureInPictureOverlayTests.swift \\\n  -o \"$TEST_DIR/pip-overlay-tests\""
+    }
+  ],
+  "scripts/test-policies.sh": [
+    {
+      "before": "xcrun swiftc \"${swift_flags[@]}\" \\\n  Sources/Cra/UI/Windows/ExtensionLaunch.swift Sources/Cra/Services/DevToolsToggle.swift Sources/Cra/App/FeatureFlags.swift \\\n  Sources/Cra/App/AppDelegate+Handoff.swift Sources/Cra/Services/Scheduler.swift \\\n  Sources/Cra/Services/MediaFolderScan.swift Packages/CraCore/Sources/CraCore/MediaLibrary.swift \\\n  Packages/CraCore/Sources/CraCore/DirectoryEntry.swift \\\n  Packages/CraCore/Sources/CraCore/SidebarSlidePage.swift \\\n  Packages/CraCore/Sources/CraCore/WheelSpaceSwitch.swift Sources/Cra/UI/Windows/SidebarWheel.swift \\\n  Tests/PolicyTests.swift -o \"$TEST_DIR/policy-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift \"${swift_flags[@]}\" \\\n  Sources/Cra/UI/Windows/ExtensionLaunch.swift Sources/Cra/Services/DevToolsToggle.swift Sources/Cra/App/FeatureFlags.swift \\\n  Sources/Cra/App/AppDelegate+Handoff.swift Sources/Cra/Services/Scheduler.swift \\\n  Sources/Cra/Services/MediaFolderScan.swift Packages/CraCore/Sources/CraCore/MediaLibrary.swift \\\n  Packages/CraCore/Sources/CraCore/DirectoryEntry.swift \\\n  Packages/CraCore/Sources/CraCore/SidebarSlidePage.swift \\\n  Packages/CraCore/Sources/CraCore/WheelSpaceSwitch.swift Sources/Cra/UI/Windows/SidebarWheel.swift \\\n  Tests/PolicyTests.swift -o \"$TEST_DIR/policy-tests\""
+    }
+  ],
+  "scripts/test-site-icons.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SiteIconQueue.swift\" \"$C/SiteIcon.swift\" \"$C/FaviconKey.swift\" \"$C/FavoriteSelectionTint.swift\" \"$C/TabCustomIcon.swift\" \\\n  Sources/Cra/Services/SiteIconLoader.swift Sources/Cra/Services/FaviconCache.swift \\\n  Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift Sources/Cra/Services/CraLog.swift Sources/Cra/Perf/Perf.swift \"$C\"/Perf/*.swift \"$C/DateComparison.swift\" \\\n  Tests/SiteIconLoaderTests.swift -o \"$TEST_DIR/site-icon-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  \"$C/SiteIconQueue.swift\" \"$C/SiteIcon.swift\" \"$C/FaviconKey.swift\" \"$C/FavoriteSelectionTint.swift\" \"$C/TabCustomIcon.swift\" \\\n  Sources/Cra/Services/SiteIconLoader.swift Sources/Cra/Services/FaviconCache.swift \\\n  Sources/Cra/Services/Persistence.swift Packages/CraCore/Sources/CraCore/DataFolderPath.swift Sources/Cra/Services/CraLog.swift Sources/Cra/Perf/Perf.swift \"$C\"/Perf/*.swift \"$C/DateComparison.swift\" \\\n  Tests/SiteIconLoaderTests.swift -o \"$TEST_DIR/site-icon-tests\""
+    }
+  ],
+  "scripts/test-skipped-list.sh": [
+    {
+      "before": "xcrun swiftc -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/ImportReport.swift Packages/CraCore/Sources/CraCore/ImportedAddress.swift \\\n  Packages/CraCore/Sources/CraCore/AppLinks.swift \\\n  Sources/Cra/UI/Onboarding/ImportColors.swift Sources/Cra/UI/Onboarding/SkippedList.swift \\\n  Tests/SkippedListTests.swift -o \"$TEST_DIR/skipped-list-tests\"",
+      "after": "xcrun swiftc Packages/CraCore/Sources/CraCore/CraL10n.swift -swift-version 5 -parse-as-library ${CRA_TEST_SWIFTC_FLAGS:-} \\\n  Packages/CraCore/Sources/CraCore/ImportReport.swift Packages/CraCore/Sources/CraCore/ImportedAddress.swift \\\n  Packages/CraCore/Sources/CraCore/AppLinks.swift \\\n  Sources/Cra/UI/Onboarding/ImportColors.swift Sources/Cra/UI/Onboarding/SkippedList.swift \\\n  Tests/SkippedListTests.swift -o \"$TEST_DIR/skipped-list-tests\""
+    }
+  ]
+}
