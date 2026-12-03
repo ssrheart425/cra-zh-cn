@@ -7,6 +7,8 @@ Reviewed release: v0.1.62
 Reviewed commit: 4eccff69225cf84c7ebde0daeedefacc11e210dc
 Upstream source excerpts: Copyright (c) 2026 Victor Kildahl, MIT License.
 Localization code and translations: Copyright (c) 2026 cra-zh-cn contributors, MIT License.
+README icon (docs/assets/cra.svg): copied unchanged from upstream
+brand/cra-segments-icon.svg at v0.1.62; original attribution retained.
 
 The Git repository contains localization source, reviewed source excerpts and
 build/packaging tools. GitHub Release disk images additionally bundle Cra's
