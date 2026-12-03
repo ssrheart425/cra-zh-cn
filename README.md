@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/ssrheart425/cra-zh-cn/releases/download/v0.1.62-zh.1/Cra-Chinese-0.1.62-zh.1-macos-arm64.dmg"><b>下载 macOS 版</b></a> ·
   <a href="https://github.com/ssrheart425/cra-zh-cn/releases">版本说明</a> ·
+  <a href="#界面预览">界面预览</a> ·
   <a href="#安装">安装指南</a> ·
   <a href="https://github.com/ssrheart425/cra-zh-cn/issues">反馈问题</a> ·
   <a href="https://github.com/VictorKildahl/cra">上游 Cra</a>
@@ -22,6 +23,11 @@
   <img alt="macOS 14+ · Apple silicon" src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20Apple%20silicon-lightgrey">
   <a href="https://github.com/ssrheart425/cra-zh-cn/actions/workflows/catalog.yml"><img alt="本地化检查" src="https://github.com/ssrheart425/cra-zh-cn/actions/workflows/catalog.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="本地化源码：MIT" src="https://img.shields.io/github/license/ssrheart425/cra-zh-cn"></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/browser-zh-CN.jpg"><img src="docs/screenshots/browser-zh-CN.jpg" alt="Cra 中文版主窗口：左侧显示中文收藏提示、个人空间与新标签页，右侧打开本项目的公开 README" width="760"></a><br>
+  中文侧栏与收藏提示 · 网页为本项目的公开 README
 </p>
 
 [Cra](https://github.com/VictorKildahl/cra) 是使用侧栏管理标签页的原生 macOS 浏览器，提供空间、固定标签页、收藏、分屏等功能。本项目基于 **Cra v0.1.62**，为它的原生界面加入简体中文，并提供可直接安装的完整应用。
@@ -46,6 +52,28 @@
 > 当前安装包使用临时签名，未经 Apple 公证，可能被 macOS 拦截。确认下载来源和校验值后，请由你决定是否按照 [Apple 官方说明](https://support.apple.com/zh-cn/102445)，在「系统设置 → 隐私与安全性」中允许打开。
 >
 > 同一 [Release](https://github.com/ssrheart425/cra-zh-cn/releases/tag/v0.1.62-zh.1) 附有 `SHA256SUMS.txt`，可用于核对下载完整性；校验值不等同于 Apple 公证。
+
+## 界面预览
+
+以下与页首图片均为 **Cra 中文版 0.1.62-zh.1 · macOS 26.2** 的实机截图。点击图片可查看原始尺寸。
+
+**通用设置与界面语言**
+
+查看中文设置分类、选项和说明；「界面语言」当前为「简体中文」，也可切回 English，重启后生效。
+
+<p align="center">
+  <a href="docs/screenshots/settings-zh-CN.jpg"><img src="docs/screenshots/settings-zh-CN.jpg" alt="Cra 中文版通用设置：简体中文界面语言、退出前提醒、预览设置及默认浏览器等选项" width="680"></a>
+</p>
+
+**直接用中文查找设置**
+
+输入「标签页」，即可看到中文结果、所属设置分类和相关说明；选择结果后可跳转到相应选项。
+
+<p align="center">
+  <a href="docs/screenshots/settings-search-zh-CN.jpg"><img src="docs/screenshots/settings-search-zh-CN.jpg" alt="Cra 中文设置搜索：输入标签页后，显示标签页高度、标签页自动归档时间等中文结果及分类说明" width="680"></a>
+</p>
+
+截图展示的是浏览器自身的中文界面，网页内容仍由网站提供。截图来源与更新说明见 [截图说明](docs/screenshots/README.md)。
 
 ## 中文体验
 
